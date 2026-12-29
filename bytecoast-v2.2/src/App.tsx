@@ -16,12 +16,12 @@ import { site, type ServiceChoice } from './data/site'
 function Home() {
   const mainRef = useRef<HTMLElement>(null)
   const motion = useMotionPreference()
-  useMotion(mainRef, motion)
+  useMotion(mainRef, motion.enabled)
   const [selection, setSelection] = useState<ServiceChoice>('')
   return (
     <>
       <a className="skip-link" href="#inicio">Pular para o conteúdo</a>
-      <Header />
+      <Header motion={motion.enabled} onToggleMotion={motion.toggle} />
       <main ref={mainRef}>
         <Hero />
         <Services onSelect={setSelection} />
@@ -35,6 +35,7 @@ function Home() {
         <div className="container footer-layout">
           <div><Brand small /><p>{site.tagline}.</p></div>
           <div className="footer-links"><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#orcamento">Orçamento</a><a href="#faq">FAQ</a><a href="#contato">Contato</a></div>
+          <button type="button" className="footer-motion" onClick={motion.toggle} aria-pressed={motion.enabled}>{motion.enabled ? "Pausar animações" : "Ativar animações"}</button>
           <p className="copyright">© {new Date().getFullYear()} ByteCoast.</p>
         </div>
       </footer>

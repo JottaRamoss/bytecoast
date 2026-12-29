@@ -181,3 +181,60 @@ html[data-bc-motion="on"] {
   .work-controls button:last-child:hover svg { transform: translateX(4px); }
   .work-controls button:first-of-type:hover svg { transform: translateX(-4px); }
 }
+
+/* Touch-first motion: independent of mouse hover & older WebKit-friendly transforms. */
+@keyframes bc-touch-art {
+  from { transform: translate3d(-8px, 5px, 0) scale(1.035); }
+  to { transform: translate3d(9px, -4px, 0) scale(1.13); }
+}
+@keyframes bc-touch-reveal {
+  from { opacity: .35; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes bc-stable-reveal {
+  from { opacity: .4; }
+  to { opacity: 1; }
+}
+@keyframes bc-touch-enter {
+  from { opacity: .35; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+html[data-bc-motion="on"] .hero h1 em {
+  -webkit-background-clip: text;
+}
+html[data-bc-motion="on"] :is(.quote-panel, .quote-intro, .work-picker, .work-bottom, .contact-form, #faq details)[data-bc-reveal="pending"] {
+  opacity: .4; translate: none;
+}
+html[data-bc-motion="on"] :is(.quote-panel, .quote-intro, .work-picker, .work-bottom, .contact-form, #faq details)[data-bc-reveal="visible"] {
+  translate: none; animation: bc-stable-reveal .5s ease-out backwards;
+}
+html[data-bc-motion="on"] :is(.quote-panel, .quote-intro, .work-picker, .work-bottom, .contact-form, #faq details)[data-bc-reveal]:focus-within {
+  opacity: 1; animation: none;
+}
+html[data-bc-motion="on"] :is(.quote-options, .quote-result, .quote-types) {
+  animation: bc-stable-reveal .32s ease-out;
+}
+@media (max-width: 760px), (hover: none) {
+  html[data-bc-motion="on"] .hero-copy > * {
+    animation-name: bc-touch-enter;
+    animation-duration: 550ms;
+  }
+  html[data-bc-motion="on"] .hero-copy > .hero-eyebrow { animation-delay: 0ms; }
+  html[data-bc-motion="on"] .hero-copy > h1 { animation-delay: 80ms; }
+  html[data-bc-motion="on"] .hero-copy > .hero-description { animation-delay: 160ms; }
+  html[data-bc-motion="on"] .hero-copy > .hero-actions { animation-delay: 220ms; }
+  html[data-bc-motion="on"] .hero-copy > .hero-note { animation-delay: 280ms; }
+  html[data-bc-motion="on"] .hero-art img { animation: bc-touch-art 4.8s ease-in-out infinite alternate; }
+  html[data-bc-motion="on"] .hero-art::before { animation-duration: 4.8s; }
+  html[data-bc-motion="on"] [data-bc-reveal="pending"] { opacity: .65; translate: none; }
+  html[data-bc-motion="on"] [data-bc-reveal="visible"]:not(:focus-within) {
+    animation: bc-touch-reveal .55s cubic-bezier(.2,.8,.2,1) backwards;
+  }
+  html[data-bc-motion="on"] :is(.quote-panel, .quote-intro, .work-picker, .work-bottom, .contact-form, #faq details)[data-bc-reveal="visible"]:not(:focus-within) {
+    animation: bc-stable-reveal .45s ease-out backwards;
+  }
+  html[data-bc-motion="on"] :is(.demo-tile, .work-picker button, .quote-types button, .menu-button):active {
+    transform: scale(.985); border-color: var(--teal);
+  }
+  html[data-bc-motion="on"] .nav-links.nav-open { animation: bc-touch-enter .24s ease-out; }
+}

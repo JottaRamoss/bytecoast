@@ -51,7 +51,7 @@ export function useMotion(main: RefObject<HTMLElement | null>, enabled: boolean)
             el.dataset.bcReveal = 'visible'
             observer?.unobserve(el)
           })
-        }, { threshold: 0.08, rootMargin: '0px 0px -28px 0px' })
+        }, { threshold: 0.01, rootMargin: '0px 0px -8px 0px' })
 
         targets.forEach(el => {
           // Do not hide already visible content on a deep link or reload.
@@ -104,12 +104,14 @@ export function useMotion(main: RefObject<HTMLElement | null>, enabled: boolean)
     }
 
     root.addEventListener('focusin', revealFocused)
-    finePointer.addEventListener('change', setup)
+    if (finePointer.addEventListener) finePointer.addEventListener('change', setup)
+    else finePointer.addListener(setup)
     setup()
     return () => {
       clear()
       root.removeEventListener('focusin', revealFocused)
-      finePointer.removeEventListener('change', setup)
+      if (finePointer.removeEventListener) finePointer.removeEventListener('change', setup)
+      else finePointer.removeListener(setup)
     }
   }, [main, enabled])
 }

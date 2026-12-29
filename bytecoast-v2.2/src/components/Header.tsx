@@ -9,12 +9,12 @@ const links = [
   ['Sobre', '#sobre'],
 ] as const
 
-export default function Header() {
+export default function Header({ motion, onToggleMotion }: { motion: boolean; onToggleMotion: () => void }) {
   const [open, setOpen] = useState(false)
   const toggle = useRef<HTMLButtonElement>(null)
   useEffect(() => {
     if (!open) return
-    const desktop = window.matchMedia('(width > 960px)')
+    const desktop = window.matchMedia('(min-width: 961px)')
     const close = () => setOpen(false)
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return
@@ -45,6 +45,7 @@ export default function Header() {
         </button>
         <div id="nav-links" className={`nav-links ${open ? 'nav-open' : ''}`}>
           {links.map(([label, id]) => <a key={id} href={id} onClick={() => setOpen(false)}>{label}</a>)}
+          <button className="mobile-motion" type="button" onClick={onToggleMotion} aria-pressed={motion}>{motion ? "Pausar animações" : "Ativar animações"}</button>
           <a className="button button-primary mobile-nav-contact" href="#contato" onClick={() => setOpen(false)}>Solicitar orçamento</a>
         </div>
         <div className="nav-actions">

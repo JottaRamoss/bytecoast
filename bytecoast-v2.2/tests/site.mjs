@@ -3,11 +3,11 @@ import { chromium } from 'playwright-core'
 import { preview } from 'vite'
 
 // Test the compiled site on loopback. Never send contact data.
-const server = await preview({ configFile: false, preview: { host: '127.0.0.1' } })
+const server = await preview({ configFile: false, base: '/bytecoast/', preview: { host: '127.0.0.1' } })
 const base = server.resolvedUrls.local[0]
 let browser
 try {
-  browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'chrome' })
+  browser = await chromium.launch(process.env.BROWSER_EXECUTABLE ? { executablePath: process.env.BROWSER_EXECUTABLE, args: ['--no-sandbox', '--disable-dev-shm-usage'] } : { channel: process.env.BROWSER_CHANNEL || 'chrome' })
   for (const [width, height] of [[1440,900], [768,1024], [390,844], [320,640]]) {
     const page = await browser.newPage({ viewport: {width, height}, hasTouch: width < 1000,
       reducedMotion: width === 320 ? 'reduce' : 'no-preference' })
@@ -48,13 +48,13 @@ try {
       // Keep click targets stationary while testing individual CSS animations.
       await page.addStyleTag({ content: 'html { scroll-behavior: auto !important }' })
       const running = name => page.waitForFunction(n => document.getAnimations().some(a => a.animationName === n), name)
-      await running('bc-art-drift')
+      await running(width < 1000 ? 'bc-touch-art' : 'bc-art-drift')
       const reveal = selector => first(selector).evaluate(el => el.scrollIntoView({behavior:'instant', block:'center'}))
       await reveal('.work-stage')
       await running('bc-symbol-in')
       await reveal('.quote-panel')
       await click('.quote-types button')
-      assert.equal(await first('.quote-options').evaluate(el => getComputedStyle(el).animationName), 'bc-panel-in')
+      assert.equal(await first('.quote-options').evaluate(el => getComputedStyle(el).animationName), 'bc-stable-reveal')
       await click('.quote-controls button')
       await first('.quote-types').waitFor()
       await reveal('#faq summary')
@@ -64,6 +64,18 @@ try {
       await first('#faq details[open] p').evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)))
       await page.keyboard.press('Enter')
       await reveal('.hero')
+    }
+    if (width < 960 && width !== 320) {
+      await click('.menu-button')
+      await click('.mobile-motion')
+      assert.equal(await motion(), 'off')
+      await click('.mobile-motion')
+      assert.equal(await motion(), 'on')
+      await click('.menu-button')
+      // Explicit choice only lasts the session; reload to follow the system again.
+      await page.evaluate(() => sessionStorage.removeItem('bytecoast-motion'))
+      await page.reload()
+      await first('.hero').waitFor()
     }
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.waitForSelector('html[data-bc-motion="off"]')
