@@ -13,8 +13,14 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+
     environment:
       name: github-pages
+
+    defaults:
+      run:
+        working-directory: bytecoast-v2.2
+
     steps:
       - uses: actions/checkout@v4
 
@@ -30,6 +36,6 @@ jobs:
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: bytecoast-v2.2/dist
 
       - uses: actions/deploy-pages@v4
