@@ -1,0 +1,38 @@
+.demo-page{min-height:100vh;background:#0b1422}
+.demo-page-header{background:#0b1422;border-bottom:1px solid #2a3b4c}
+.demo-page-nav{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:73px}
+.demo-page-nav .brand{font-size:1.35rem}
+.demo-back{display:inline-flex;align-items:center;gap:7px;color:#bdcbd8;font-size:.86rem;font-weight:600}
+.demo-back:hover{color:#27d5c9}
+.demo-page-actions{display:flex;align-items:center;gap:9px}
+.demo-page-motion{display:grid;place-items:center;width:43px;height:43px;border-radius:8px;border:1px solid #385467;color:#27d5c9;background:#162535}
+.demo-page-motion:hover{border-color:#27d5c9}
+.demo-page-motion:focus-visible{outline:3px solid #4ca9ff;outline-offset:3px}
+.demo-page-notice{background:#12353d;border-bottom:1px solid #27616a;color:#c5e6e4}
+.demo-page-notice-inner{display:flex;align-items:center;gap:14px;padding-block:10px;font-size:.82rem;line-height:1.45}
+.demo-page-notice-inner strong{white-space:nowrap;color:#5ce5d9;font-weight:750}
+.demo-page-content{min-height:55vh}
+.demo-loading{display:grid;place-items:center;min-height:300px;color:#b5cedc}
+.demo-page-footer{padding:52px 0 24px;background:#0b1422;border-top:1px solid #233747;color:#f2f7fa}
+.demo-footer-cta{display:flex;align-items:center;justify-content:space-between;gap:25px;padding-bottom:31px;border-bottom:1px solid #273c4d}
+.demo-footer-cta h2{font-size:clamp(1.5rem,3vw,2.15rem);font-weight:700;margin-bottom:9px}
+.demo-footer-cta p{color:#a7bacb;font-size:.92rem;max-width:600px}
+.demo-footer-cta .button{flex-shrink:0}
+.demo-footer-links{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;padding-top:22px;color:#a9bccb;font-size:.85rem}
+.demo-footer-links a{display:inline-flex;align-items:center;gap:6px}
+.demo-footer-links a:hover{color:#27d5c9}
+.demo-footer-links>div{display:flex;gap:18px;flex-wrap:wrap}
+@media(max-width:760px){
+  .demo-page-nav{min-height:58px;gap:11px;width:calc(100% - 28px)}
+  .demo-page-nav .brand{font-size:1.22rem;gap:6px}
+  .demo-page-nav .brand-mark{width:31px;height:29px}
+  .demo-back{min-height:40px;min-width:40px;justify-content:center}
+  .demo-back span{display:none}
+  .demo-page-actions{gap:6px}
+  .demo-page-motion{width:39px;height:40px}
+  .demo-budget{padding:8px;min-height:40px;min-width:40px}
+  .demo-budget span{display:none}
+  .demo-page-notice-inner{align-items:flex-start;gap:4px;flex-direction:column;padding-block:10px;font-size:.76rem;width:calc(100% - 28px)}
+  .demo-footer-cta{align-items:flex-start;flex-direction:column;gap:16px}
+  .demo-page-footer{padding:35px 0 24px}
+}
