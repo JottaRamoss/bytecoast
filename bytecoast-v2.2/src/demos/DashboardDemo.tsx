@@ -15,6 +15,7 @@ const products = [
 ]
 const customers = ['Cliente Demo A', 'Cliente Demo B', 'Cliente Demo C', 'Cliente Demo D', 'Cliente Demo E', 'Cliente Demo F']
 const currency = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
+const normalizeSearch = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
 function dateKey(daysAgo = 0) {
   const date = new Date()
   date.setHours(12, 0, 0, 0)
@@ -57,10 +58,13 @@ export default function DashboardDemo() {
   const done = orders.filter(order => order.status === 'Concluído')
   const total = done.reduce((sum, order) => sum + order.value, 0)
   const pending = orders.filter(order => order.status === 'Novo' || order.status === 'Em andamento').length
-  const filtered = useMemo(() => orders.filter(order => {
-    const term = search.trim().toLocaleLowerCase('pt-BR')
-    return (filter === 'Todos' || order.status === filter) && (!term || `${order.id} ${order.customer} ${order.item}`.toLocaleLowerCase('pt-BR').includes(term))
-  }), [orders, search, filter])
+  const filtered = useMemo(() => {
+    const term = normalizeSearch(search)
+    return orders.filter(order =>
+      (filter === 'Todos' || order.status === filter) &&
+      (!term || normalizeSearch(`#${order.id} ${order.customer} ${order.item}`).includes(term))
+    )
+  }, [orders, search, filter])
   const days = Array.from({ length: 7 }, (_, i) => {
     const key = dateKey(6 - i)
     return { key, amount: done.filter(order => order.date === key).reduce((sum, order) => sum + order.value, 0) }

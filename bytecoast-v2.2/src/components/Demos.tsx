@@ -15,7 +15,7 @@ export default function Demos() {
         </div>
         <div className="demo-feature">
           <div className="demo-picture">
-            <img src={asset('cardapio-demo.webp')} alt="Seis fotos ilustrativas dos produtos do cardápio demonstrativo" loading="lazy" width="1536" height="1024" />
+            <img src={asset('cardapio-demo.webp')} alt="Seis fotos ilustrativas dos produtos do cardápio demonstrativo" loading="lazy" decoding="async" fetchPriority="low" width="1536" height="1024" />
             <span className="demo-picture-label">Demonstração de cardápio digital</span>
           </div>
           <div className="demo-copy">

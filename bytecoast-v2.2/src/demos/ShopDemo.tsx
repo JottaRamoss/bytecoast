@@ -54,11 +54,17 @@ export default function ShopDemo() {
   function resetOrder() {
     setCart([])
     setStage('cart')
+    setCategory('Todos')
+    setQuery('')
     setAnnouncement('Nova compra iniciada.')
+    shopRef.current?.focus({ preventScroll: true })
     shopRef.current?.scrollIntoView({ block: 'start' })
   }
 
-  const moveToCart = () => cartRef.current?.scrollIntoView({ block: 'start' })
+  function moveToCart() {
+    cartRef.current?.focus({ preventScroll: true })
+    cartRef.current?.scrollIntoView({ block: 'start' })
+  }
 
   return (
     <div className="shop-demo">
@@ -91,7 +97,7 @@ export default function ShopDemo() {
           </div>
         </section>
 
-        <div className="shop-catalog" id="shop-catalog" ref={shopRef}>
+        <div className="shop-catalog" id="shop-catalog" ref={shopRef} tabIndex={-1}>
           <div className="shop-heading">
             <div>
               <h2>Escolha seus essenciais</h2>
@@ -126,7 +132,7 @@ export default function ShopDemo() {
                     <p>{product.description}</p>
                     <div className="shop-product-bottom">
                       <strong>{currency.format(product.price)}</strong>
-                      <button type="button" className="shop-add" onClick={() => updateCart(product, 1)} disabled={cart.some(line => line.product.id === product.id && line.quantity >= 99)} aria-label={`Adicionar ${product.name} ao carrinho`}>
+                      <button type="button" className="shop-add" onClick={() => updateCart(product, 1)} disabled={stage !== 'completed' && cart.some(line => line.product.id === product.id && line.quantity >= 99)} aria-label={`Adicionar ${product.name} ao carrinho`}>
                         <Plus size={18} aria-hidden="true" /><span>Adicionar</span>
                       </button>
                     </div>
@@ -134,7 +140,7 @@ export default function ShopDemo() {
                 </article>
               ))}
             </section>
-            <aside className="shop-cart" ref={cartRef} aria-labelledby="shop-cart-title">
+            <aside className="shop-cart" ref={cartRef} tabIndex={-1} aria-labelledby="shop-cart-title">
               <div className="shop-cart-title">
                 <ShoppingBag size={23} aria-hidden="true" />
                 <h2 id="shop-cart-title">{stage === 'review' ? 'Revise seu pedido' : stage === 'completed' ? 'Pedido simulado' : 'Minha sacola'}</h2>

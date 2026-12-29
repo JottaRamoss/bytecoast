@@ -106,7 +106,7 @@ export default function BookingDemo() {
           <section className="booking-success" aria-live="polite" role="status">
             <div className="booking-success-icon"><Check size={32} strokeWidth={2.5}/></div>
             <h2 tabIndex={-1} ref={successHeading}>Agendamento simulado!</h2>
-            <p>Pronto, {name.trim()}. Veja como o fluxo de confirmação do seu cliente poderia funcionar.</p>
+            <p>Pronto, <bdi style={{ overflowWrap: 'anywhere' }}>{name.trim()}</bdi>. Veja como o fluxo de confirmação do seu cliente poderia funcionar.</p>
             <dl>
               <div><dt>Serviço</dt><dd>{service.name}</dd></div>
               <div><dt>Data e horário</dt><dd>{longDate(date)}, às {time}</dd></div>
@@ -150,6 +150,7 @@ export default function BookingDemo() {
                   ))}
                 </div>
                 <h3 id="booking-times" tabIndex={-1} className="booking-field-title booking-time-title"><Clock size={17}/> Horários disponíveis</h3>
+                {error && !time && <p className="booking-error" role="alert">{error}</p>}
                 <div className="booking-times" aria-labelledby="booking-times">
                   {timeSlots.map((slot, index) => {
                     const enabled = available(slot, index)
@@ -167,6 +168,7 @@ export default function BookingDemo() {
                   <input id="booking-name" type="text" value={name} placeholder="Seu primeiro nome" autoComplete="off" maxLength={80} required onChange={event => { setName(event.target.value); setError('') }} />
                 </div>
                 <p className="booking-input-note">Pode usar um nome fictício. Nenhum dado é enviado.</p>
+                {error && time && <p className="booking-error" role="alert">{error}</p>}
               </fieldset>
             </div>
             <aside className="booking-summary">
@@ -184,7 +186,6 @@ export default function BookingDemo() {
               </dl>
               <div className="booking-total"><span>Total estimado</span><strong>{money(service.price)}</strong></div>
               <button className="booking-primary" type="submit">Confirmar simulação <ChevronRight size={18}/></button>
-              {error && <p className="booking-error" role="alert">{error}</p>}
               <p className="booking-fine-print">Ambiente demonstrativo. Sem pagamento ou agendamento verdadeiro.</p>
             </aside>
           </form>

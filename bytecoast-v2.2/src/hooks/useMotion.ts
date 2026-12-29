@@ -5,8 +5,13 @@ const revealTargets = [
   '.service-card',
   '.demo-feature',
   '.demo-tile',
-  '.project-card',
-  '.project-note',
+  '.work-picker',
+  '.work-stage',
+  '.work-bottom',
+  '.quote-intro',
+  '.quote-panel',
+  '#faq .quote-grid > div:first-child',
+  '#faq details',
   '.about-copy',
   '.process-list > h3',
   '.process-step',
@@ -51,7 +56,7 @@ export function useMotion(main: RefObject<HTMLElement | null>, enabled: boolean)
         targets.forEach(el => {
           // Do not hide already visible content on a deep link or reload.
           if (el.getBoundingClientRect().top < window.innerHeight - 28) return
-          const stagger = el.matches('.service-card, .demo-tile, .project-card, .process-step')
+          const stagger = el.matches('.service-card, .demo-tile, #faq details, .process-step')
             ? Math.min([...el.parentElement!.children].indexOf(el), 3) * 95
             : 0
           el.style.setProperty('--bc-delay', `${stagger}ms`)
@@ -65,10 +70,11 @@ export function useMotion(main: RefObject<HTMLElement | null>, enabled: boolean)
         const move = (event: PointerEvent) => {
           if (event.pointerType !== 'mouse') return
           cancelAnimationFrame(frame)
-          const bounds = hero.getBoundingClientRect()
-          const x = (event.clientX - bounds.left) / bounds.width - 0.5
-          const y = (event.clientY - bounds.top) / bounds.height - 0.5
           frame = requestAnimationFrame(() => {
+            const bounds = hero.getBoundingClientRect()
+            if (!bounds.width || !bounds.height) return
+            const x = (event.clientX - bounds.left) / bounds.width - 0.5
+            const y = (event.clientY - bounds.top) / bounds.height - 0.5
             hero.style.setProperty('--bc-art-x', `${x * 48}px`)
             hero.style.setProperty('--bc-art-y', `${y * 35}px`)
           })

@@ -1,4 +1,6 @@
-# ByteCoast 2.2
+# ByteCoast 2.3
+
+O simulador monta um resumo para o WhatsApp. Em `src/data/quote.ts`, a tabela `prices` aceita o nome exato de cada serviço ou adicional com um par de valores em reais [mínimo, máximo]. Sem todos os preços da seleção, o site mostra “Valor sob consulta”. Prazo e serviços recorrentes entram na mensagem e ficam fora do cálculo.
 
 Site institucional da ByteCoast, desenvolvido em React + Vite + TypeScript + Tailwind CSS. Este pacote contém o projeto completo, com as animações e a galeria de demonstrações. Não altera o site já publicado.
 
@@ -14,6 +16,10 @@ npm.cmd run dev
 
 Abra a URL que aparecer no terminal, normalmente http://127.0.0.1:5173/. Se outra versão estiver rodando, pare-a com Ctrl+C. O projeto requer Node.js 20.19+ ou 22.12+ conforme o Vite; use uma versão LTS compatível.
 
+## Testes locais
+
+Execute `npm.cmd run build` e depois `npm.cmd test`. Os testes usam o conteúdo de `dist` e o Chrome instalado. Para usar o Edge, defina `$env:BROWSER_CHANNEL = 'msedge'` antes dos testes. A abertura do WhatsApp é simulada.
+
 ## Demonstrações interativas
 
 A seção Demonstrações do site leva a quatro modelos:
@@ -27,9 +33,9 @@ As três novas páginas fazem parte do mesmo projeto. O parâmetro na URL permit
 
 Todos os negócios, valores, reservas, pedidos e registros demonstrativos são fictícios. Não há backend, banco de dados, autenticação, pagamento, gravação de dados de clientes ou transações reais nas demonstrações. As interações são simuladas no navegador. O botão de orçamento abre uma mensagem preparada para o WhatsApp da ByteCoast, sem enviar automaticamente.
 
-## Ativar e pausar animações
+## Animações
 
-No cabeçalho do site, ao lado de Solicitar orçamento, clique em **Animações**. Por padrão, o site respeita a preferência de redução de movimento do sistema. A escolha feita pelo botão vale apenas para este site, é lembrada no navegador e não modifica o Windows.
+O site acompanha a preferência de redução de movimento do sistema.
 
 ## Desenvolvimento
 

@@ -10,29 +10,31 @@ import Demos from './components/Demos'
 import Projects from './components/Projects'
 import About from './components/About'
 import Contact from './components/Contact'
+import Quote from './components/Quote'
 import Brand from './components/Brand'
 import { site, type ServiceChoice } from './data/site'
 function Home() {
   const mainRef = useRef<HTMLElement>(null)
   const motion = useMotionPreference()
-  useMotion(mainRef, motion.enabled)
+  useMotion(mainRef, motion)
   const [selection, setSelection] = useState<ServiceChoice>('')
   return (
     <>
       <a className="skip-link" href="#inicio">Pular para o conteúdo</a>
-      <Header motionEnabled={motion.enabled} onToggleMotion={motion.toggle} />
+      <Header />
       <main ref={mainRef}>
         <Hero />
         <Services onSelect={setSelection} />
         <Demos />
         <Projects />
         <About />
+        <Quote />
         <Contact selection={selection} onSelect={setSelection} />
       </main>
       <footer className="footer">
         <div className="container footer-layout">
           <div><Brand small /><p>{site.tagline}.</p></div>
-          <div className="footer-links"><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a></div>
+          <div className="footer-links"><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#orcamento">Orçamento</a><a href="#faq">FAQ</a><a href="#contato">Contato</a></div>
           <p className="copyright">© {new Date().getFullYear()} ByteCoast.</p>
         </div>
       </footer>

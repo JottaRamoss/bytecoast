@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Menu, X, Pause, Play } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Menu, X } from 'lucide-react'
 import Brand from './Brand'
 
 const links = [
@@ -9,18 +9,37 @@ const links = [
   ['Sobre', '#sobre'],
 ] as const
 
-export default function Header({ motionEnabled, onToggleMotion }: { motionEnabled: boolean; onToggleMotion: () => void }) {
+export default function Header() {
   const [open, setOpen] = useState(false)
+  const toggle = useRef<HTMLButtonElement>(null)
   useEffect(() => {
-    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') setOpen(false) }
+    if (!open) return
+    const desktop = window.matchMedia('(width > 960px)')
+    const close = () => setOpen(false)
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      close()
+      toggle.current?.focus()
+    }
+    const dismiss = (event: Event) => {
+      if (event.target instanceof Element && !event.target.closest('.menu-button, #nav-links')) close()
+    }
+    desktop.addEventListener('change', close)
+    document.addEventListener('pointerdown', dismiss)
+    document.addEventListener('focusin', dismiss)
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [])
+    return () => {
+      desktop.removeEventListener('change', close)
+      document.removeEventListener('pointerdown', dismiss)
+      document.removeEventListener('focusin', dismiss)
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [open])
   return (
     <header className="header">
       <nav className="container nav" aria-label="Navegação principal">
         <Brand />
-        <button className="menu-button" aria-label={open ? 'Fechar menu' : 'Abrir menu'}
+        <button ref={toggle} className="menu-button" aria-label={open ? 'Fechar menu' : 'Abrir menu'}
           aria-expanded={open} aria-controls="nav-links" onClick={() => setOpen(!open)} type="button">
           {open ? <X size={21} /> : <Menu size={22} />}
         </button>
@@ -29,17 +48,6 @@ export default function Header({ motionEnabled, onToggleMotion }: { motionEnable
           <a className="button button-primary mobile-nav-contact" href="#contato" onClick={() => setOpen(false)}>Solicitar orçamento</a>
         </div>
         <div className="nav-actions">
-          <button
-            type="button"
-            className="motion-toggle"
-            aria-label="Animações"
-            aria-pressed={motionEnabled}
-            title={motionEnabled ? 'Pausar animações' : 'Ativar animações'}
-            onClick={onToggleMotion}
-          >
-            {motionEnabled ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
-            <span className="motion-toggle-label">Animações <strong>{motionEnabled ? 'ativas' : 'pausadas'}</strong></span>
-          </button>
           <a className="button button-primary nav-contact" href="#contato">Solicitar orçamento</a>
         </div>
       </nav>

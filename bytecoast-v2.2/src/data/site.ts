@@ -68,6 +68,15 @@ export const projects = [
     details: ['Estrutura institucional responsiva', 'Eventos e programação', 'Área administrativa de conteúdo no escopo'],
     tone: 'community',
   },
+  {
+    id: 'id-pro-digital',
+    name: 'ID Pro Digital',
+    shortName: 'ID Pro Digital',
+    type: 'Projeto selecionado',
+    summary: 'Temporariamente fora do ar.',
+    details: [],
+    tone: 'digital',
+  },
 ] as const
 
 export const process = [

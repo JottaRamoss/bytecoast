@@ -3,11 +3,6 @@
     to { opacity: 1; translate: 0 0; }
   }
 
-@keyframes bc-art-in {
-  from { opacity: .25; }
-  to { opacity: .93; }
-}
-
 @keyframes bc-ambient {
   from { opacity: .5; scale: .8; }
   to { opacity: 1; scale: 1.3; }
@@ -50,8 +45,7 @@ html[data-bc-motion="on"] {
 
 
   .hero-art img {
-    animation: bc-art-in 1.4s ease-out both,
-      bc-art-drift 6.5s ease-in-out infinite alternate;
+    animation: bc-art-drift 6.5s ease-in-out infinite alternate;
     transform: translate(var(--bc-art-x, 0px), var(--bc-art-y, 0px));
     transition: transform 550ms cubic-bezier(.2, .65, .25, 1);
   }
@@ -101,11 +95,6 @@ html[data-bc-motion="on"] {
   .service-icon, .process-icon {
     transition: transform .35s ease, background .3s ease, box-shadow .3s ease;
   }
-  .project-card {
-    transition: transform .3s ease, box-shadow .35s ease, border-color .35s ease;
-  }
-  .project-wordmark, .decor-orbit { transition: transform .65s cubic-bezier(.2, .65, .25, 1); }
-  .project-body summary svg { transition: transform .25s ease; }
   .demo-picture img { transition: transform .8s cubic-bezier(.2, .65, .25, 1); }
   .nav-links > a:not(.button), .footer-links > a { transition: color .2s ease; }
   .contact-form :is(input, textarea, select) { transition: border-color .2s ease, box-shadow .2s ease; }
@@ -120,16 +109,12 @@ html[data-bc-motion="on"] {
       box-shadow: 0 5px 18px #27d5c924;
       background: #1d454e;
     }
-    .project-card:hover { transform: translateY(-5px); border-color: #b6d0d7; box-shadow: 0 20px 38px #25465b16; }
-    .project-card:hover .project-wordmark { transform: scale(1.07); }
-    .project-card:hover .orbit-one { transform: translate(-20px, 12px); }
-    .project-card:hover .orbit-two { transform: translate(20px, -12px); }
     .demo-feature:hover .demo-picture img { transform: scale(1.045); }
   }
 
   @media (max-width: 760px) {
     .hero-copy > * { animation-duration: 700ms; }
-    .hero-art img { animation-duration: 1.2s, 7s; }
+    .hero-art img { animation-duration: 7s; }
   }
 }
 
@@ -154,38 +139,45 @@ html[data-bc-motion="off"] [data-bc-reveal] { opacity: 1; translate: none; }
 html[data-bc-motion="off"] :is(.button, .service-card):hover { transform: none; }
 
 .nav-actions { display: flex; align-items: center; gap: 12px; flex: none; }
-.motion-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  gap: 8px;
-  min-height: 44px;
-  padding: 7px 10px;
-  border: 1px solid #365064;
-  border-radius: 8px;
-  background: #132333;
-  color: #afc0cf;
-  font-size: .73rem;
-  line-height: 1.15;
-  text-align: left;
-}
-.motion-toggle svg { flex: none; color: var(--teal); }
-.motion-toggle strong { display: block; color: #edeff5; margin-top: 2px; font-size: .76rem; font-weight: 650; }
-.motion-toggle[aria-pressed="true"] { border-color: #27787a; }
-.motion-toggle:hover { border-color: var(--teal); }
 @media(max-width:1100px) {
   .nav { gap: 15px; }
   .nav-actions { gap: 8px; }
-  .motion-toggle { padding: 8px; min-width: 44px; }
-  .motion-toggle-label { display: none; }
 }
-@media(max-width:760px) {
+@media(max-width:960px) {
   .nav-actions { margin-left: auto; }
   .menu-button { order: 3; }
-  .motion-toggle-label { display: block; }
   .nav { gap: 9px; }
 }
-@media(max-width:390px) {
-  .motion-toggle-label { display: none; }
+
+
+@keyframes bc-panel-in {
+  from { opacity: .2; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes bc-symbol-in {
+  from { opacity: 0; scale: .75; translate: 0 18px; }
+  to { opacity: 1; scale: 1; translate: 0 0; }
+}
+
+html[data-bc-motion="on"] {
+  .work-stage[data-bc-reveal="visible"] .work-symbol,
+  .work-change .work-symbol {
+    animation: bc-symbol-in .85s cubic-bezier(.16,1,.3,1) .08s backwards;
+  }
+  .work-stage[data-bc-reveal="visible"] .work-brand,
+  .work-change .work-brand {
+    animation: bc-hero-in .75s ease-out .18s backwards;
+  }
+  .quote-options, .quote-result, .quote-types, #faq details[open] p {
+    animation: bc-panel-in .4s cubic-bezier(.2,.7,.25,1);
+  }
+  .work-picker button, .work-controls button, .quote-types button {
+    transition: color .25s, background-color .25s, border-color .25s;
+  }
+  .quote-types svg:last-child, .work-controls svg, #faq summary svg {
+    transition: transform .25s ease;
+  }
+  .quote-types button:is(:hover,:focus-visible) svg:last-child,
+  .work-controls button:last-child:hover svg { transform: translateX(4px); }
+  .work-controls button:first-of-type:hover svg { transform: translateX(-4px); }
 }

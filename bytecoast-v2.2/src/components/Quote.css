@@ -1,0 +1,67 @@
+﻿.quote{background:var(--deep)}
+.quote-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,5vw,80px);align-items:start}
+.quote-options,.quote-result{display:grid;gap:20px;min-width:0}
+.quote-options fieldset,.quote-options label{min-width:0}
+.quote-options legend,.quote-options>label{font-weight:650}
+.quote-options select,.quote-picks label{border:1px solid #405568;background:var(--surface);border-radius:9px;padding:12px;color:var(--white);cursor:pointer}
+.quote-options select{display:block;width:100%;margin-top:8px;font-weight:400}
+.quote-picks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.quote-picks label{display:flex;gap:10px;align-items:center;font-size:.93rem;line-height:1.4}
+.quote-picks input{accent-color:var(--teal);width:17px;height:17px;flex:none}
+.quote-picks label:has(:checked){background:#103039;border-color:var(--teal)}
+.quote-panel{border-radius:18px;padding:clamp(18px,3vw,40px);background:linear-gradient(135deg,#13353e,var(--surface) 55%);border:1px solid #28545c}
+.quote-result .eyebrow{margin:0}
+.quote-result h3{font-size:1.65rem}
+.quote-result ul{margin:20px 0;padding:16px 0;border-block:1px solid #325060;display:grid;gap:10px;color:#cad7e4}
+.quote-result strong{color:var(--teal);font-size:1.35rem}
+.quote-result p{color:#b2c3d2;font-size:.9rem}
+.quote-result button{display:flex;justify-content:center;align-items:center;gap:8px;font-size:.9rem;min-height:36px}
+.quote-result button:hover{color:var(--teal)}
+#faq .quote-grid{grid-template-columns:1fr 1.5fr}
+#faq details{border-bottom:1px solid var(--line)}
+#faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;cursor:pointer;font-weight:650}
+#faq summary::-webkit-details-marker{display:none}
+#faq summary svg{color:var(--teal);flex:none}
+#faq details[open] svg{transform:rotate(180deg)}
+#faq p{color:#b9cada;padding-bottom:20px}
+.quote-float{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:grid;place-items:center;width:50px;height:50px;border-radius:50%;color:#06272c;background:var(--teal);box-shadow:0 6px 24px #0006;z-index:15}
+.quote-float:hover{background:#79efe5}
+body:has(.nav-open) .quote-float{display:none}
+.footer-links{flex-wrap:wrap}
+@media(max-width:850px){.quote-grid,#faq .quote-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:540px){.quote-picks{grid-template-columns:1fr}.quote-result .button{padding-inline:6px}.quote-result .button svg{flex:none}}
+.quote-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:6%;align-items:start}
+.quote-intro{padding-top:24px}
+.quote-intro p{max-width:36ch;margin:20px 0 32px;color:#b9cada;font-size:1.05rem}
+.quote-intro ol{display:grid;gap:14px}
+.quote-intro button,.quote-controls button{display:flex;align-items:center;gap:10px}
+.quote-intro button{color:#a6b5c5;font-weight:600}
+.quote-intro button:disabled{cursor:default}
+.quote-intro button span{display:grid;place-items:center;border-radius:50%;border:1px solid #3d596c;width:34px;height:34px;font-size:.9rem}
+.quote-intro [aria-current] button,.quote-intro button:enabled{color:var(--teal)}
+.quote-intro [aria-current] span{background:var(--teal);color:var(--deep)}
+.quote-panel{min-width:0;scroll-margin-top:12px}
+.quote-panel h3{font-size:clamp(1.45rem,3vw,2rem)}
+.quote-progress{font-size:.8rem;letter-spacing:.08em;color:var(--teal);font-weight:700;margin-bottom:12px;text-transform:uppercase}
+.quote-types{display:grid;gap:10px;margin-top:24px}
+.quote-types button{display:flex;align-items:center;gap:16px;text-align:left;padding:16px;background:#0b1927;border:1px solid #30485c;border-radius:12px;font-weight:650;line-height:1.35}
+.quote-types button:hover,.quote-types button:focus-visible{border-color:var(--teal);background:#103039}
+.quote-types svg{color:var(--teal);flex:none}
+.quote-types svg:last-child{margin-left:auto}
+.quote-types small{display:block;font-weight:400;color:#a9bfd2;margin-top:4px}
+.quote-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:850px){
+.quote-layout{grid-template-columns:minmax(0,1fr);gap:24px}
+.quote-intro{padding:0}
+.quote-intro ol{display:none}
+.quote-intro p{margin:14px 0 0;max-width:55ch}
+}
+@media(max-width:540px){
+.quote-types button{gap:10px;padding:12px;font-size:.94rem}
+.quote-controls .button{padding-inline:10px}
+.quote-types svg:last-child{width:15px}
+}
+.quote-options textarea{display:block;width:100%;margin-top:8px;background:var(--surface);border:1px solid #405568;border-radius:9px;padding:12px;font-weight:400;resize:vertical;color:var(--white)}
+.quote-options small,.quote-options textarea::placeholder{color:#a9bfd2;font-weight:400}
+.quote-result li{overflow-wrap:anywhere;white-space:pre-line}
+.quote-options select{white-space:normal}
